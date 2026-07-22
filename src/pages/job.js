@@ -1,69 +1,180 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { 
+    getAllJobs, 
+    applyForJob, 
+    getCurrentUser, 
+    getCurrentUserId, 
+    isAuthenticated, 
+    isJobSeeker 
+} from '../api/api';
 import './job.css';
 
-import { useNavigate } from 'react-router-dom'; 
-
 function Job() {
-  const navigate = useNavigate(); 
+    const [jobs, setJobs] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+    const [message, setMessage] = useState('');
+    const [applyingJobId, setApplyingJobId] = useState(null);
+    const navigate = useNavigate();
+    const user = getCurrentUser();
+    const userId = getCurrentUserId();
 
-  const jobs = [
-    { id: 1, title: "React Developer", company: "Google", location: "Remote", experience:"2-4 years" ,salary:"5-10 LPA", description: "Responsible for developing and maintaining React applications." }, 
-    { id: 2, title: "Liferay Developer", company: "Meta", location: "Chennai", experience:"3-5 years" ,salary:"6-12 LPA", description: "Expert in creating enterprise-grade portals and CMS solutions using Liferay DXP and integrating Reactportal" },
-    { id: 3, title: "Backend Developer", company: "Amazon", location: "Bangalore", experience:"4-6 years" ,salary:"8-15 LPA",description:"Design robust server-side logic and RESTful APIs. Manage databases and ensure high system scalability." },
-    { id: 4, title: "Frontend Developer", company: "Zoho", location: "Tenkasi", experience:"2-4 years" ,salary:"5-10 LPA" ,description:"Crafting pixel-perfect designs with HTML, CSS, and JS. Skilled in Tailwind CSS for modern web styling."},
-    { id: 5, title: "Full Stack Developer", company: "Microsoft ", location: "Madurai", experience:"3-5 years" ,salary:"6-12 LPA",description:"Managing both client and server-side logic. Expert in MERN stack development and cloud deployment." },
-    { id: 6, title: "Web Developer", company: "Infosys", location: "Trinelveli", experience:"2-4 years" ,salary:"5-10 LPA",description:"Design and maintain modern websites. Skilled in WordPress, PHP, and basic frontend technologies." },
-    { id: 7, title: "Data Analyst", company: "Tech Mahindra:", location: "Tuticorin", experience:"2-4 years" ,salary:"5-10 LPA",description:"Interpret complex data sets to provide actionable insights. Proficient in SQL,Excel"} ,
-    { id: 8, title: "Product Manager", company: "Cognizant", location: "Coimbatore", experience:"5-7 years" ,salary:"10-20 LPA",description:"Define product roadmaps and coordinate with tech teams. Focus on user needs and market growth." } ,
-    { id: 9, title: "Sales Executive", company: "Wipro", location: "Hosur", experience:"2-4 years" ,salary:"5-10 LPA",description:"Identify new business opportunities and manage client relations. Drive revenue through  sales." },
-    { id: 10, title: "Finance Manager", company: "HCL Technologies ", location: "Hyderabad", experience:"5-7 years" ,salary:"10-20 LPA",description:"Oversee financial reporting, budgeting, and risk management. Ensure compliance with fiscal regulations." },
-    { id: 11, title: "Data Scientist", company: "Tata Consultancy Services", location: "Trichy", experience:"3-5 years" ,salary:"6-12 LPA",description:"Build predictive models using Machine Learning and Python.Extract value in large structured data." },
-    { id: 12, title: "HR Manager", company: "LTIMindtree", location: "Chennai", experience:"4-6 years" ,salary:"8-15 LPA",description:"Manage recruitment, employee relations, and company culture. Expert in talent acquisition and payroll." }, 
-  ];
+    useEffect(() => {
+        fetchJobs();
+    }, []);
 
-  return (
-    <div style={{ padding: '5px' }}>
-      <h1>Available Jobs</h1>
-    
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(4, 1fr)', 
-        transition: 'all 0.9s ease',
-        gap: '40px' 
-      }}>
+    const fetchJobs = async () => {
+        try {
+            setLoading(true);
+            setError('');
+            const data = await getAllJobs();
+            console.log('Jobs fetched:', data); // Debug log
+            if (Array.isArray(data)) {
+                setJobs(data);
+            } else {
+                setError('Invalid data format received');
+                setJobs([]);
+            }
+        } catch (error) {
+            console.error('Error fetching jobs:', error);
+            setError('Failed to load jobs. Please try again.');
+            setJobs([]);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-        {jobs.map((job) => (
-          <div key={job.id} style={{
-            border: '1px solid #ccc',
-            borderRadius: '20px',
-            padding: '20px',
-            boxSizing: 'border-box',
-            boxShadow: '2px 2px 10px rgba(0,0,0,0.1)',
-            minWidth: '100px'}}>
+    const handleApply = async (jobId) => {
+        if (!isAuthenticated()) {
+            alert('Please login first to apply for jobs');
+            navigate('/login');
+            return;
+        }
 
-            <h3 className="title">{job.title}</h3>
-            <hr style={{ border: '0.2px solid #d6caca', margin: '15px 0' }} />
+        if (!isJobSeeker()) {
+            alert('Only job seekers can apply for jobs!');
+            return;
+        }
+
+        if (!userId) {
+            alert('User ID not found. Please login again.');
+            navigate('/login');
+            return;
+        }
+
+        setApplyingJobId(jobId);
+        setMessage('');
+
+        try {
+            const result = await applyForJob(jobId, userId);
+            console.log('Application result:', result); // Debug log
+            setMessage('✅ Application submitted successfully!');
+            alert('Application submitted successfully!');
+            setTimeout(() => setMessage(''), 5000);
+        } catch (error) {
+            const errorMsg = error.message || 'Failed to apply for job';
+            setMessage('❌ ' + errorMsg);
+            alert('Failed to apply: ' + errorMsg);
+        } finally {
+            setApplyingJobId(null);
+        }
+    };
+
+    if (loading) {
+        return (
+            <div className="loading-container">
+                <div className="loading-spinner">⏳</div>
+                Loading jobs...
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="error-container">
+                <h2>❌ Error Loading Jobs</h2>
+                <p className="error-message">{error}</p>
+                <button onClick={fetchJobs} className="retry-btn">Retry</button>
+            </div>
+        );
+    }
+
+    if (jobs.length === 0) {
+        return (
+            <div className="no-jobs-container">
+                <h2>📭 No Jobs Available</h2>
+                <p>There are currently no job postings. Please check back later.</p>
+                <button onClick={fetchJobs} className="retry-btn">Refresh</button>
+            </div>
+        );
+    }
+
+    console.log('Rendering jobs:', jobs.length); // Debug log
+
+    return (
+        <div className="job-container">
+            <h1 className="page-title">Available Jobs</h1>
             
-            <p> <strong>Company:</strong> {job.company} </p>
-            <p> <strong>Location:</strong> {job.location} </p>
-            <p> <strong>Experience:</strong> {job.experience} </p>
-            <p> <strong>Salary:</strong> {job.salary} </p>
-            <p> <strong>Description:</strong> {job.description} </p>
+            {message && (
+                <div className={message.includes('✅') ? 'success-message' : 'error-message'}>
+                    {message}
+                </div>
+            )}
             
-            <hr style={{ border: '0.2px solid #d6caca', margin: '10px 0' }} />
+            <div className="jobs-grid">
+                {jobs.map((job, index) => (
+                    <div key={job.id} className="job-card">
+                        <div className="job-header">
+                            <h3 className="job-title">{job.jobTitle || 'Untitled Position'}</h3>
+                            <span className="company-name">{job.companyName || 'Company Name'}</span>
+                        </div>
+                        
+                        <div className="job-details">
+                            <div className="detail-row">
+                                <span className="label">Location:</span>
+                                <span className="value">{job.location || 'Not specified'}</span>
+                            </div>
+                            <div className="detail-row">
+                                <span className="label">Experience:</span>
+                                <span className="value">{job.experienceRequired || 'Not specified'}</span>
+                            </div>
+                            <div className="detail-row">
+                                <span className="label">Salary:</span>
+                                <span className="value">{job.salaryRange || 'Not specified'}</span>
+                            </div>
+                        </div>
+                        
+                        <div className="job-description">
+                            <span className="label">Description:</span>
+                            {job.jobDescription || 'No description available'}
+                        </div>
+                        
+                        <button 
+                            className="apply-btn" 
+                            onClick={() => handleApply(job.id)}
+                            disabled={applyingJobId === job.id}
+                        >
+                            {applyingJobId === job.id ? 'Applying...' : 'Apply Now'}
+                        </button>
+                    </div>
+                ))}
+            </div>
             
-           
-            <button 
-              className="button" 
-              onClick={() => navigate('/application', { state: { jobTitle: job.title } })}
-            >
-              Apply Now
-            </button>
-
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+            {isAuthenticated() && (
+                <div className="user-info-footer">
+                    <p>
+                        Logged in as: <strong>{user?.fullName}</strong> ({user?.role})
+                    </p>
+                    {isJobSeeker() ? (
+                        <p>✅ You can apply for jobs!</p>
+                    ) : (
+                        <p>⚠️ Only job seekers can apply for jobs.</p>
+                    )}
+                </div>
+            )}
+        </div>
+    );
 }
 
 export default Job;

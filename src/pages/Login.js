@@ -1,36 +1,39 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; 
+import { useNavigate } from 'react-router-dom';
+import { loginUser, setUserSession, isAdmin } from '../api/api';
 import './Login.css';
 
-const Login = ({ setIsLoggedIn }) => { 
+const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate(); 
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setError('');
 
-    if (email === "seeker@test.com" && password === "seeker12") {
+    try {
+      // Call the real backend API
+      const result = await loginUser(email, password);
       
-      alert("Login Successful as Job Seeker!");
-      
-   
-      localStorage.setItem("userLoggedIn", "true"); 
-      setIsLoggedIn(true); 
-      
-      navigate('/job'); 
-    } 
-    else if (email === "recruiter@test.com" && password === "admin12") {
-      alert("Login Successful as Recruiter!");
-      
-   
-      localStorage.setItem("userLoggedIn", "true"); 
-      setIsLoggedIn(true); 
-      
-      navigate('/recruiter-dashboard'); 
-    } 
-    else {
-      alert("Invalid credentials. Use seeker@test.com or recruiter@test.com");
+      if (result.user) {
+        // Save user session
+        setUserSession(result.user, result.role);
+        
+        // Redirect based on role
+        if (isAdmin()) {
+          navigate('/recruiter-dashboard');
+        } else {
+          navigate('/job');
+        }
+      }
+    } catch (error) {
+      setError(error.message || 'Login failed. Please check your credentials.');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -38,23 +41,24 @@ const Login = ({ setIsLoggedIn }) => {
     <div className="login-wrapper">
       <div className="login-card">
         <h2>Welcome Back</h2>
-        
         <p>Please enter your details to login</p>
-        <br></br>
+        
+        {error && <div className="error-message">{error}</div>}
+        
         <form onSubmit={handleSubmit}>
           <div className="input-group">
-            <label>Email Address:</label><br></br>
+            <label>Email Address:</label>
             <input 
               type="email" 
-              placeholder="Enter (Email)" 
+              placeholder="Enter your email" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required 
             />
           </div>
-<br></br>
+
           <div className="input-group">
-            <label>Password:</label><br></br>
+            <label>Password:</label>
             <input 
               type="password" 
               placeholder="Enter password" 
@@ -63,9 +67,22 @@ const Login = ({ setIsLoggedIn }) => {
               required 
             />
           </div>
-<br></br>
-          <button type="submit" className="login-btn">Login</button>
+
+          <button type="submit" className="login-btn" disabled={loading}>
+            {loading ? 'Logging in...' : 'Login'}
+          </button>
         </form>
+
+        <div className="login-footer">
+          <p>
+            Don't have an account? <a href="/register">Register here</a>
+          </p>
+          <p style={{ fontSize: '0.8rem', color: '#888', marginTop: '10px' }}>
+            Test Accounts:<br />
+            Admin: admin@example.com / admin123<br />
+            Job Seeker: john@example1.com / password123
+          </p>
+        </div>
       </div>
     </div>
   );
