@@ -4,8 +4,6 @@ const API_BASE_URL = 'http://localhost:8080/api';
 // AUTHENTICATION ENDPOINTS
 // ========================================
 
-
-
 // Register User (Job Seeker or Admin)
 export const registerUser = async (userData) => {
     try {
@@ -111,11 +109,15 @@ export const createJob = async (jobData, adminId) => {
     }
 };
 
-// Apply for Job (Job Seeker Only)
-export const applyForJob = async (jobId, jobSeekerId) => {
+// ✅ UPDATED: Apply for Job (Job Seeker Only) - Now sends application data
+export const applyForJob = async (jobId, jobSeekerId, applicationData) => {
     try {
         const response = await fetch(`${API_BASE_URL}/jobs/apply/${jobId}?jobSeekerId=${jobSeekerId}`, {
-            method: 'POST'
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(applicationData)  // ← Sending form data
         });
 
         if (!response.ok) {
@@ -137,6 +139,69 @@ export const getJobsByAdmin = async (adminId) => {
 
         if (!response.ok) {
             throw new Error('Failed to fetch admin jobs');
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        throw error;
+    }
+};
+
+// ========================================
+// ✅ NEW: APPLICATION ENDPOINTS
+// ========================================
+
+// Get applications for admin (See all applicants for their jobs)
+export const getApplicationsForAdmin = async (adminId) => {
+    try {
+        const response = await fetch(`${API_BASE_URL}/jobs/applications/admin/${adminId}`);
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || 'Failed to fetch applications');
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        throw error;
+    }
+};
+
+// Get applications for job seeker (See their own applications)
+export const getMyApplications = async (jobSeekerId) => {
+    try {
+        const response = await fetch(`${API_BASE_URL}/jobs/applications/jobseeker/${jobSeekerId}`);
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || 'Failed to fetch your applications');
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        throw error;
+    }
+};
+
+// Update application status (Admin only)
+export const updateApplicationStatus = async (applicationId, status, adminId) => {
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/jobs/applications/${applicationId}/status?status=${status}&adminId=${adminId}`,
+            { 
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            }
+        );
+
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || 'Failed to update status');
         }
 
         return await response.json();

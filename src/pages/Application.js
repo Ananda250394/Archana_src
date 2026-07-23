@@ -4,132 +4,206 @@ import { applyForJob, getCurrentUserId, isAuthenticated } from '../api/api';
 import './Application.css';
 
 function ApplicationForm() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const jobTitle = location.state?.jobTitle || '';
+    const navigate = useNavigate();
+    const location = useLocation();
 
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    address: '',
-    position: jobTitle,
-    resume: null,
-  });
+    // Get job details from previous page
+    const jobTitle = location.state?.jobTitle || '';
+    const jobId = location.state?.jobId || '';
+    const companyName = location.state?.companyName || '';
 
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
-
-  const handleChange = (e) => {
-    const { name, value, files } = e.target;
-    if (name === 'resume') {
-      setFormData({ ...formData, resume: files[0] });
-    } else {
-      setFormData({ ...formData, [name]: value });
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setMessage('');
-
-    // Check if user is logged in
-    if (!isAuthenticated()) {
-      alert('Please login first to apply');
-      navigate('/login');
-      return;
-    }
-
-    try {
-      // For now, we'll store application in local storage
-      // In production, you'd send this to your backend
-      const applicationData = {
-        ...formData,
-        userId: getCurrentUserId(),
-        appliedAt: new Date().toISOString()
-      };
-      
-      // Save to localStorage (temporary)
-      const applications = JSON.parse(localStorage.getItem('applications') || '[]');
-      applications.push(applicationData);
-      localStorage.setItem('applications', JSON.stringify(applications));
-
-      setMessage('Application submitted successfully!');
-      alert(`Application Submitted for ${formData.fullName}`);
-      
-      setFormData({
+    // Form state
+    const [formData, setFormData] = useState({
         fullName: '',
         email: '',
         phone: '',
         address: '',
-        position: '',
-        resume: null,
-      });
+        position: jobTitle,
+        additionalInfo: '',
+        resumeUrl: ''
+    });
 
-      setTimeout(() => navigate('/job'), 2000);
-    } catch (error) {
-      setMessage('Failed to submit application: ' + error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState('');
+    const [messageType, setMessageType] = useState('');
 
-  return (
-    <div className="form-container">
-      <div className="application-form-container">
-        <h2>APPLICATION FORM</h2>
-        
-        {message && <div className={message.includes('success') ? 'success' : 'error'}>{message}</div>}
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({ ...formData, [name]: value });
+    };
 
-        <form onSubmit={handleSubmit} className="application-form">
-          <label>
-            Full Name:
-            <input type="text" name="fullName" value={formData.fullName} onChange={handleChange} required />
-          </label>
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+        setMessage('');
+        setMessageType('');
 
-          <label>
-            Email:
-            <input type="email" name="email" value={formData.email} onChange={handleChange} required />
-          </label>
+        if (!isAuthenticated()) {
+            setMessage('❌ Please login first to apply');
+            setMessageType('error');
+            setLoading(false);
+            return;
+        }
 
-          <label>
-            Phone Number:
-            <input type="tel" name="phone" value={formData.phone} onChange={handleChange} required />
-          </label>
-
-          <label>
-            Address:
-            <input type="text" name="address" value={formData.address} onChange={handleChange} required />
-          </label>
-
-          <label>
-            Position Applying For:
-            <input type="text" name="position" value={formData.position} onChange={handleChange} required />
-          </label>
-
-          <label>
-            Upload Resume:
-            <input type="file" name="resume" accept=".pdf,.doc,.docx" onChange={handleChange} required />
-          </label>
-
-          <div className="button-group" style={{ display: 'flex', gap: '10px' }}>
-            <button type="submit" disabled={loading}>
-              {loading ? 'Submitting...' : 'Submit Application'}
-            </button>
+        try {
+            const userId = getCurrentUserId();
             
-            <button 
-              type="button" 
-              className="back-btn" 
-              onClick={() => navigate('/job')}
-            >
-              Back to Job Portal
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
+            // Send all form data to backend
+            const result = await applyForJob(jobId, userId, formData);
+            
+            setMessage('✅ Application submitted successfully!');
+            setMessageType('success');
+            
+            setFormData({
+                fullName: '',
+                email: '',
+                phone: '',
+                address: '',
+                position: '',
+                additionalInfo: '',
+                resumeUrl: ''
+            });
+
+            setTimeout(() => navigate('/job'), 2000);
+
+        } catch (error) {
+            setMessage('❌ ' + (error.message || 'Failed to submit application'));
+            setMessageType('error');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <div className="application-container">
+            <div className="application-form-wrapper">
+                <h2>📝 Application Form</h2>
+                <p className="subtitle">Apply for: <strong>{jobTitle}</strong> at <strong>{companyName}</strong></p>
+
+                {message && (
+                    <div className={`message ${messageType}`}>
+                        {message}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="application-form">
+                    <div className="form-section">
+                        <h3>Personal Information</h3>
+                        
+                        <div className="form-group">
+                            <label>Full Name *</label>
+                            <input
+                                type="text"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                value={formData.fullName}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Email Address *</label>
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Phone Number *</label>
+                            <input
+                                type="tel"
+                                name="phone"
+                                placeholder="Enter your phone number"
+                                value={formData.phone}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label>Address *</label>
+                            <input
+                                type="text"
+                                name="address"
+                                placeholder="Enter your address"
+                                value={formData.address}
+                                onChange={handleChange}
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div className="form-section">
+                        <h3>Job Information</h3>
+
+                        <div className="form-group">
+                            <label>Position Applying For *</label>
+                            <input
+                                type="text"
+                                name="position"
+                                value={formData.position}
+                                onChange={handleChange}
+                                required
+                                disabled
+                            />
+                            <small className="hint">Auto-filled from job listing</small>
+                        </div>
+                    </div>
+
+                    <div className="form-section">
+                        <h3>Additional Information</h3>
+
+                        <div className="form-group">
+                            <label>Resume URL (Optional)</label>
+                            <input
+                                type="text"
+                                name="resumeUrl"
+                                placeholder="Link to your resume (Google Drive, Dropbox, etc.)"
+                                value={formData.resumeUrl}
+                                onChange={handleChange}
+                            />
+                            <small className="hint">Upload your resume to Google Drive or Dropbox and paste the link here</small>
+                        </div>
+
+                        <div className="form-group">
+                            <label>Additional Information</label>
+                            <textarea
+                                name="additionalInfo"
+                                placeholder="Any additional information you'd like to share..."
+                                value={formData.additionalInfo}
+                                onChange={handleChange}
+                                rows="4"
+                            />
+                        </div>
+                    </div>
+
+                    <div className="form-actions">
+                        <button 
+                            type="submit" 
+                            className="submit-btn"
+                            disabled={loading}
+                        >
+                            {loading ? 'Submitting...' : '✅ Submit Application'}
+                        </button>
+                        
+                        <button 
+                            type="button" 
+                            className="back-btn"
+                            onClick={() => navigate('/job')}
+                        >
+                            ← Back to Jobs
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
 }
 
 export default ApplicationForm;
