@@ -1,0 +1,671 @@
+/* ========================================
+   MY APPLICATIONS - COMPLETE STYLES
+   ======================================== */
+
+.my-applications-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.my-applications-header {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e8e8;
+}
+
+.my-applications-header h1 {
+    color: #1a2a6c;
+    font-size: 28px;
+    margin: 0 0 5px 0;
+    font-weight: 700;
+}
+
+.my-applications-header .subtitle {
+    color: #666;
+    font-size: 15px;
+    margin: 0;
+}
+
+.my-applications-header .user-id-info {
+    font-size: 13px;
+    color: #888;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* ========================================
+   MESSAGE
+   ======================================== */
+
+.message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.message.error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+}
+
+.message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.message.info {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border: 1px solid #90caf9;
+}
+
+/* ========================================
+   APPLICATIONS GRID
+   ======================================== */
+
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   APPLICATION CARD
+   ======================================== */
+
+.application-card {
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ========================================
+   CARD HEADER
+   ======================================== */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.app-title-section {
+    flex: 1;
+    min-width: 0;
+}
+
+.app-job-title {
+    color: #1a2a6c;
+    font-size: 20px;
+    margin: 0 0 4px 0;
+    font-weight: 700;
+}
+
+.app-company {
+    color: #4fc3f7;
+    font-size: 14px;
+    font-weight: 500;
+    display: block;
+}
+
+/* ========================================
+   STATUS BADGE
+   ======================================== */
+
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 10px;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Status Colors */
+.status-pending {
+    background: #ff9800;
+}
+
+.status-reviewed {
+    background: #2196f3;
+}
+
+.status-shortlisted {
+    background: #4caf50;
+}
+
+.status-rejected {
+    background: #f44336;
+}
+
+.status-accepted {
+    background: #00c853;
+}
+
+/* ========================================
+   CARD DETAILS
+   ======================================== */
+
+.app-details {
+    margin: 14px 0;
+}
+
+.detail-row {
+    display: flex;
+    padding: 7px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #666;
+    font-weight: 500;
+    min-width: 120px;
+    flex-shrink: 0;
+    font-size: 14px;
+}
+
+.detail-value {
+    color: #333;
+    word-break: break-word;
+    font-size: 14px;
+}
+
+.detail-value .job-id {
+    color: #999;
+    font-size: 12px;
+}
+
+/* ========================================
+   STATUS TIMELINE
+   ======================================== */
+
+.app-footer {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.status-timeline-wrapper {
+    margin-bottom: 10px;
+}
+
+.status-timeline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.timeline-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.timeline-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    border: 2px solid #ccc;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.timeline-dot.completed {
+    background: #4caf50;
+    border-color: #4caf50;
+}
+
+.timeline-dot.completed::after {
+    content: '✓';
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.timeline-dot.current {
+    background: #ff9800;
+    border-color: #ff9800;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.timeline-line {
+    flex: 1;
+    height: 3px;
+    background: #e0e0e0;
+    margin: 0 4px;
+    transition: all 0.3s ease;
+}
+
+.timeline-line.completed {
+    background: #4caf50;
+}
+
+.status-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #999;
+    padding: 0 2px;
+    margin-top: 4px;
+}
+
+.status-labels span {
+    text-align: center;
+    flex: 1;
+}
+
+.status-labels span.completed {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+.status-labels span.current {
+    color: #ff9800;
+    font-weight: 600;
+}
+
+/* ========================================
+   STATS SECTION
+   ======================================== */
+
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    background: white;
+    padding: 20px 25px;
+    border-radius: 14px;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card {
+    text-align: center;
+    padding: 15px 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card .stat-number {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a2a6c;
+}
+
+.stat-card .stat-label {
+    color: #666;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.stat-card .stat-number.pending {
+    color: #ff9800;
+}
+
+.stat-card .stat-number.reviewed {
+    color: #2196f3;
+}
+
+.stat-card .stat-number.shortlisted {
+    color: #4caf50;
+}
+
+.stat-card .stat-number.accepted {
+    color: #00c853;
+}
+
+.stat-card .stat-number.rejected {
+    color: #f44336;
+}
+
+/* ========================================
+   NO APPLICATIONS STATE
+   ======================================== */
+
+.no-applications {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 14px;
+    border: 2px dashed #e0e0e0;
+}
+
+.no-applications-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+}
+
+.no-applications h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.no-applications p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.browse-jobs-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #1a2a6c, #2d4373);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.browse-jobs-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 42, 108, 0.3);
+}
+
+/* ========================================
+   LOADING
+   ======================================== */
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    font-size: 18px;
+    color: #666;
+}
+
+.loading-spinner {
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .applications-grid {
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .my-applications-container {
+        padding: 15px 20px;
+    }
+
+    .my-applications-header {
+        padding: 18px 20px;
+    }
+
+    .my-applications-header h1 {
+        font-size: 24px;
+    }
+
+    .applications-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .application-card {
+        padding: 18px 20px;
+    }
+
+    .app-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .status-badge {
+        margin-left: 0;
+        align-self: flex-start;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        padding: 5px 0;
+    }
+
+    .detail-label {
+        min-width: auto;
+        margin-bottom: 2px;
+    }
+
+    .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .status-labels {
+        font-size: 8px;
+    }
+
+    .timeline-dot {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .my-applications-container {
+        padding: 10px 12px;
+    }
+
+    .my-applications-header {
+        padding: 15px 16px;
+    }
+
+    .my-applications-header h1 {
+        font-size: 20px;
+    }
+
+    .my-applications-header .subtitle {
+        font-size: 13px;
+    }
+
+    .application-card {
+        padding: 14px 16px;
+    }
+
+    .app-job-title {
+        font-size: 17px;
+    }
+
+    .app-company {
+        font-size: 13px;
+    }
+
+    .status-badge {
+        font-size: 10px;
+        padding: 4px 12px;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-card .stat-number {
+        font-size: 22px;
+    }
+
+    .stat-card .stat-label {
+        font-size: 11px;
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 13px;
+    }
+
+    .status-labels {
+        font-size: 7px;
+    }
+
+    .no-applications {
+        padding: 40px 15px;
+    }
+
+    .no-applications-icon {
+        font-size: 48px;
+    }
+
+    .browse-jobs-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .user-id-info {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+}
+
+/* ========================================
+   DARK MODE SUPPORT (Optional)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+    .my-applications-container {
+        background: #1a1a2e;
+    }
+
+    .my-applications-header {
+        background: #16213e;
+        border-color: #2d2d44;
+    }
+
+    .my-applications-header h1 {
+        color: #4fc3f7;
+    }
+
+    .my-applications-header .subtitle {
+        color: #aaa;
+    }
+
+    .application-card {
+        background: #16213e;
+        border-color: #2d2d44;
+    }
+
+    .app-job-title {
+        color: #4fc3f7;
+    }
+
+    .app-company {
+        color: #81d4fa;
+    }
+
+    .detail-value {
+        color: #ccc;
+    }
+
+    .detail-label {
+        color: #999;
+    }
+
+    .stats-section {
+        background: #16213e;
+        border-color: #2d2d44;
+    }
+
+    .stat-card {
+        background: #1a1a2e;
+    }
+
+    .stat-card .stat-label {
+        color: #aaa;
+    }
+
+    .no-applications {
+        background: #16213e;
+        border-color: #2d2d44;
+    }
+
+    .no-applications h2 {
+        color: #eee;
+    }
+
+    .no-applications p {
+        color: #aaa;
+    }
+
+    .user-id-info {
+        background: #1a1a2e;
+        color: #aaa;
+    }
+}

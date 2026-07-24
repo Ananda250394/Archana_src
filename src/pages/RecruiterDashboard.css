@@ -1,21 +1,126 @@
 /* ========================================
+   ADMIN DASHBOARD - COMPLETE STYLES
+   ======================================== */
+
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #1a2a6c, #2d4373);
+    padding: 20px 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(26, 42, 108, 0.3);
+}
+
+.dashboard-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.dashboard-header .user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-header .user-info span {
+    color: #81d4fa;
+    font-size: 14px;
+}
+
+.logout-btn {
+    background: rgba(244, 67, 54, 0.2);
+    color: #ff8a80;
+    border: 1px solid #f44336;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(244, 67, 54, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   USER INFO CARD
+   ======================================== */
+
+.user-info-card {
+    background: #ffffff;
+    padding: 18px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #e8e8e8;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.user-info-card p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.user-info-card strong {
+    color: #1a2a6c;
+}
+
+.user-info-card .total-apps {
+    color: #1a2a6c;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.user-info-card .total-apps span {
+    background: #1a2a6c;
+    color: white;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-left: 8px;
+}
+
+/* ========================================
    TABS
    ======================================== */
 
 .tabs-container {
     display: flex;
     gap: 10px;
-    margin: 20px 0 30px 0;
-    border-bottom: 2px solid #e8e8e8;
-    padding-bottom: 10px;
+    margin-bottom: 25px;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .tab-btn {
     padding: 10px 25px;
-    background: none;
+    background: transparent;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -23,13 +128,164 @@
 }
 
 .tab-btn:hover {
-    background: #f5f5f5;
+    background: #f0f0f0;
 }
 
 .tab-btn.active {
-    background: #1a2a6c;
+    background: linear-gradient(135deg, #1a2a6c, #2d4373);
     color: white;
     box-shadow: 0 2px 10px rgba(26, 42, 108, 0.3);
+}
+
+/* ========================================
+   CREATE JOB SECTION
+   ======================================== */
+
+.create-job-section {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+    border: 1px solid #e8e8e8;
+}
+
+.create-job-section h2 {
+    color: #1a2a6c;
+    margin: 0 0 20px 0;
+    font-size: 20px;
+}
+
+.job-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.job-form input,
+.job-form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.job-form input:focus,
+.job-form textarea:focus {
+    outline: none;
+    border-color: #1a2a6c;
+    box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.1);
+}
+
+.job-form .full-width {
+    grid-column: 1 / -1;
+}
+
+.job-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.create-btn {
+    grid-column: 1 / -1;
+    padding: 12px;
+    background: linear-gradient(135deg, #1a2a6c, #2d4373);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.create-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(26, 42, 108, 0.3);
+}
+
+.create-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   JOBS GRID
+   ======================================== */
+
+.jobs-list-section {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e8e8e8;
+}
+
+.jobs-list-section h2 {
+    color: #1a2a6c;
+    margin: 0 0 20px 0;
+    font-size: 20px;
+}
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.job-card {
+    background: #f8f9fa;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.job-card .job-title {
+    color: #1a2a6c;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+}
+
+.job-card .company-name {
+    color: #4fc3f7;
+    font-weight: 500;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.job-card .job-divider {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 10px 0;
+}
+
+.job-card p {
+    margin: 6px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.job-card p strong {
+    color: #333;
+}
+
+.job-card .job-description {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 8px;
 }
 
 /* ========================================
@@ -37,9 +293,56 @@
    ======================================== */
 
 .application-count {
-    color: #1a2a6c;
     font-size: 14px;
-    margin-top: 5px;
+    color: #1a2a6c;
+    padding: 8px 0;
+    font-weight: 600;
+}
+
+.application-count strong {
+    font-size: 18px;
+    color: #f44336;
+}
+
+/* ========================================
+   JOB APPLICANTS LIST
+   ======================================== */
+
+.job-applicants {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e8e8e8;
+}
+
+.job-applicants .applicants-title {
+    font-weight: 600;
+    color: #1a2a6c;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.job-applicants .applicant-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 13px;
+    color: #555;
+    border-bottom: 1px dashed #f0f0f0;
+}
+
+.job-applicants .applicant-item:last-child {
+    border-bottom: none;
+}
+
+.job-applicants .applicant-item .mini-status {
+    font-size: 9px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 /* ========================================
@@ -48,16 +351,15 @@
 
 .applications-section {
     background: #ffffff;
-    padding: 25px;
+    padding: 25px 30px;
     border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     border: 1px solid #e8e8e8;
 }
 
 .applications-section h2 {
     color: #1a2a6c;
-    margin-top: 0;
-    margin-bottom: 20px;
+    margin: 0 0 20px 0;
     font-size: 20px;
 }
 
@@ -94,23 +396,16 @@
     background: #f8f9fa;
 }
 
-/* ========================================
-   STATUS BADGE
-   ======================================== */
-
 .status-badge {
     display: inline-block;
     padding: 4px 12px;
     border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 11px;
+    font-weight: 700;
     text-transform: uppercase;
     color: white;
+    letter-spacing: 0.5px;
 }
-
-/* ========================================
-   STATUS SELECT DROPDOWN
-   ======================================== */
 
 .status-select {
     padding: 6px 12px;
@@ -128,18 +423,26 @@
 }
 
 /* ========================================
-   NO APPLICATIONS
+   MESSAGE
    ======================================== */
 
-.no-applications {
-    text-align: center;
-    padding: 40px;
-    color: #999;
+.message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 500;
 }
 
-.no-applications p {
-    font-size: 16px;
-    margin: 5px 0;
+.message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.message.error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
 }
 
 /* ========================================
@@ -147,49 +450,37 @@
    ======================================== */
 
 @media (max-width: 768px) {
+    .dashboard {
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    .job-form {
+        grid-template-columns: 1fr;
+    }
+
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
     .tabs-container {
         flex-direction: column;
-        gap: 5px;
+        padding: 5px;
     }
-    
+
     .tab-btn {
         width: 100%;
         text-align: center;
     }
-    
-    .applications-table {
-        font-size: 12px;
-    }
-    
-    .applications-table thead th,
-    .applications-table tbody td {
-        padding: 8px 10px;
-    }
-}
 
-@media (max-width: 480px) {
-    .applications-table thead {
-        display: none;
-    }
-    
-    .applications-table tbody tr {
-        display: block;
-        border: 1px solid #e8e8e8;
-        margin-bottom: 10px;
-        border-radius: 8px;
-        padding: 10px;
-    }
-    
-    .applications-table tbody td {
-        display: flex;
-        justify-content: space-between;
-        border: none;
-        padding: 6px 8px;
-    }
-    
-    .applications-table tbody td:before {
-        content: attr(data-label);
-        font-weight: 600;
-        color: #333;
+    .user-info-card {
+        flex-direction: column;
+        gap: 8px;
     }
 }

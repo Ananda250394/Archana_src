@@ -1,4 +1,6 @@
-/* Application Form Styles */
+/* ========================================
+   APPLICATION FORM STYLES
+   ======================================== */
 
 .application-container {
     max-width: 800px;
@@ -9,15 +11,21 @@
 
 .application-form-wrapper {
     background: #ffffff;
-    padding: 30px 40px;
+    padding: 35px 40px;
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e8e8e8;
 }
+
+/* ========================================
+   HEADER
+   ======================================== */
 
 .application-form-wrapper h2 {
     color: #1a2a6c;
     margin-bottom: 5px;
     font-size: 28px;
+    font-weight: 700;
 }
 
 .application-form-wrapper .subtitle {
@@ -26,68 +34,14 @@
     font-size: 16px;
 }
 
-/* Form Sections */
-.form-section {
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #e8e8e8;
-}
-
-.form-section h3 {
+.application-form-wrapper .subtitle strong {
     color: #1a2a6c;
-    margin-bottom: 15px;
-    font-size: 18px;
 }
 
-/* Form Groups */
-.form-group {
-    margin-bottom: 16px;
-}
+/* ========================================
+   MESSAGE ALERTS
+   ======================================== */
 
-.form-group label {
-    display: block;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 5px;
-}
-
-.form-group input,
-.form-group textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    font-size: 14px;
-    transition: border-color 0.3s;
-    box-sizing: border-box;
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: #1a2a6c;
-    box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.1);
-}
-
-.form-group input:disabled {
-    background: #f5f5f5;
-    color: #666;
-}
-
-.form-group textarea {
-    resize: vertical;
-    min-height: 100px;
-    font-family: inherit;
-}
-
-.form-group .hint {
-    display: block;
-    margin-top: 4px;
-    font-size: 12px;
-    color: #999;
-}
-
-/* Message */
 .message {
     padding: 12px 16px;
     border-radius: 6px;
@@ -107,11 +61,90 @@
     border: 1px solid #ef9a9a;
 }
 
-/* Buttons */
+/* ========================================
+   FORM SECTIONS
+   ======================================== */
+
+.form-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section h3 {
+    color: #1a2a6c;
+    margin-bottom: 15px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ========================================
+   FORM GROUPS
+   ======================================== */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1a2a6c;
+    box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.1);
+}
+
+.form-group input:disabled {
+    background: #f5f5f5;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group .hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #999;
+    font-style: italic;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
 .form-actions {
     display: flex;
     gap: 15px;
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
 .submit-btn {
@@ -135,6 +168,7 @@
 .submit-btn:disabled {
     opacity: 0.7;
     cursor: not-allowed;
+    transform: none;
 }
 
 .back-btn {
@@ -150,19 +184,65 @@
 
 .back-btn:hover {
     background: #e8e8e8;
+    transform: translateY(-2px);
 }
 
-/* Responsive */
-@media (max-width: 600px) {
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .application-container {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
     .application-form-wrapper {
-        padding: 20px;
+        padding: 25px 20px;
+    }
+
+    .application-form-wrapper h2 {
+        font-size: 24px;
     }
 
     .form-actions {
         flex-direction: column;
     }
 
+    .submit-btn,
+    .back-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .application-container {
+        padding: 10px;
+        margin: 10px auto;
+    }
+
+    .application-form-wrapper {
+        padding: 20px 15px;
+    }
+
     .application-form-wrapper h2 {
-        font-size: 22px;
+        font-size: 20px;
+    }
+
+    .form-section h3 {
+        font-size: 16px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .submit-btn,
+    .back-btn {
+        font-size: 14px;
+        padding: 10px 20px;
     }
 }

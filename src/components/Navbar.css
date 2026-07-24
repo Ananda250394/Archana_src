@@ -248,3 +248,13 @@
     padding: 10px 16px;
   }
 }
+
+.applications-link {
+    background: rgba(76, 175, 80, 0.15);
+    border: 1px solid #4caf50;
+    color: #4caf50 !important;
+}
+
+.applications-link:hover {
+    background: rgba(76, 175, 80, 0.25);
+}

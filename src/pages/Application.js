@@ -7,18 +7,18 @@ function ApplicationForm() {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Get job details from previous page
+    // Get job details from previous page (Job.jsx)
     const jobTitle = location.state?.jobTitle || '';
     const jobId = location.state?.jobId || '';
     const companyName = location.state?.companyName || '';
 
-    // Form state
+    // Form state - data user fills in
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
         phone: '',
         address: '',
-        position: jobTitle,
+        position: jobTitle,        // Auto-filled from job page
         additionalInfo: '',
         resumeUrl: ''
     });
@@ -27,17 +27,19 @@ function ApplicationForm() {
     const [message, setMessage] = useState('');
     const [messageType, setMessageType] = useState('');
 
+    // Handle input changes
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
     };
 
+    // Handle form submission - SAVES application to database
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
         setMessage('');
-        setMessageType('');
 
+        // Check if user is logged in
         if (!isAuthenticated()) {
             setMessage('❌ Please login first to apply');
             setMessageType('error');
@@ -48,12 +50,14 @@ function ApplicationForm() {
         try {
             const userId = getCurrentUserId();
             
-            // Send all form data to backend
-            const result = await applyForJob(jobId, userId, formData);
+            // ✅ Send form data to backend to SAVE the application
+            await applyForJob(jobId, userId, formData);
+            //    ^^^ Removed 'const result =' since we don't use it
             
             setMessage('✅ Application submitted successfully!');
             setMessageType('success');
             
+            // Clear form after successful submission
             setFormData({
                 fullName: '',
                 email: '',
@@ -64,6 +68,7 @@ function ApplicationForm() {
                 resumeUrl: ''
             });
 
+            // Redirect back to jobs page after 2 seconds
             setTimeout(() => navigate('/job'), 2000);
 
         } catch (error) {
@@ -78,8 +83,11 @@ function ApplicationForm() {
         <div className="application-container">
             <div className="application-form-wrapper">
                 <h2>📝 Application Form</h2>
-                <p className="subtitle">Apply for: <strong>{jobTitle}</strong> at <strong>{companyName}</strong></p>
+                <p className="subtitle">
+                    Apply for: <strong>{jobTitle}</strong> at <strong>{companyName}</strong>
+                </p>
 
+                {/* Show success/error message */}
                 {message && (
                     <div className={`message ${messageType}`}>
                         {message}
@@ -87,6 +95,9 @@ function ApplicationForm() {
                 )}
 
                 <form onSubmit={handleSubmit} className="application-form">
+                    {/* ============================================ */}
+                    {/* SECTION 1: Personal Information */}
+                    {/* ============================================ */}
                     <div className="form-section">
                         <h3>Personal Information</h3>
                         
@@ -139,6 +150,9 @@ function ApplicationForm() {
                         </div>
                     </div>
 
+                    {/* ============================================ */}
+                    {/* SECTION 2: Job Information */}
+                    {/* ============================================ */}
                     <div className="form-section">
                         <h3>Job Information</h3>
 
@@ -156,6 +170,9 @@ function ApplicationForm() {
                         </div>
                     </div>
 
+                    {/* ============================================ */}
+                    {/* SECTION 3: Additional Information */}
+                    {/* ============================================ */}
                     <div className="form-section">
                         <h3>Additional Information</h3>
 
@@ -168,7 +185,7 @@ function ApplicationForm() {
                                 value={formData.resumeUrl}
                                 onChange={handleChange}
                             />
-                            <small className="hint">Upload your resume to Google Drive or Dropbox and paste the link here</small>
+                            <small className="hint">Upload your resume and paste the link here</small>
                         </div>
 
                         <div className="form-group">
@@ -183,6 +200,9 @@ function ApplicationForm() {
                         </div>
                     </div>
 
+                    {/* ============================================ */}
+                    {/* BUTTONS */}
+                    {/* ============================================ */}
                     <div className="form-actions">
                         <button 
                             type="submit" 
